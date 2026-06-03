@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GIFT HUB - Gestão de Combustíveis</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f4f4;
+}
+
+header{
+    background:#003366;
+    color:white;
+    padding:20px;
+}
+
+.container{
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:15px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,.1);
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:10px;
+}
+
+button{
+    background:#003366;
+    color:white;
+    border:none;
+    padding:12px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    border:1px solid #ddd;
+    padding:10px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>GIFT HUB</h1>
+<p>Sistema de Gestão e Análise de Combustíveis</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Dashboard</h2>
+
+<p><strong>Litros Vendidos:</strong>
+<span id="litros">0</span></p>
+
+<p><strong>Faturamento:</strong>
+R$ <span id="faturamento">0,00</span></p>
+</div>
+
+<div class="card">
+<h2>Novo Abastecimento</h2>
+
+<select id="combustivel">
+<option>Gasolina Comum</option>
+<option>Gasolina Aditivada</option>
+<option>Etanol</option>
+<option>Diesel S10</option>
+<option>Diesel S500</option>
+</select>
+
+<input
+type="number"
+id="litrosInput"
+placeholder="Litros">
+
+<input
+type="number"
+id="valorInput"
+placeholder="Valor">
+
+<button onclick="registrar()">
+Registrar
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Movimentações</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Combustível</th>
+<th>Litros</th>
+<th>Valor</th>
+</tr>
+</thead>
+
+<tbody id="tabela">
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let totalLitros = 0;
+let totalValor = 0;
+
+function registrar(){
+
+const combustivel =
+document.getElementById('combustivel').value;
+
+const litros =
+parseFloat(document.getElementById('litrosInput').value);
+
+const valor =
+parseFloat(document.getElementById('valorInput').value);
+
+if(!litros || !valor){
+alert('Preencha todos os campos');
+return;
+}
+
+totalLitros += litros;
+totalValor += valor;
+
+document.getElementById('litros').innerText =
+totalLitros.toFixed(2);
+
+document.getElementById('faturamento').innerText =
+totalValor.toFixed(2);
+
+const linha = `
+<tr>
+<td>${combustivel}</td>
+<td>${litros.toFixed(2)}</td>
+<td>R$ ${valor.toFixed(2)}</td>
+</tr>
+`;
+
+document.getElementById('tabela').innerHTML += linha;
+
+localStorage.setItem(
+'movimentacoes',
+document.getElementById('tabela').innerHTML
+);
+
+}
+
+window.onload = function(){
+
+const dados =
+localStorage.getItem('movimentacoes');
+
+if(dados){
+document.getElementById('tabela').innerHTML = dados;
+}
+
+}
+
+</script>
+
+</body>
+</html>
